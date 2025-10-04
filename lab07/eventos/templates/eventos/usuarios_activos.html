@@ -1,0 +1,26 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Usuarios Más Activos{% endblock %}
+
+{% block content %}
+    <h1>Usuarios Más Activos</h1>
+    
+    <div class="grid">
+        {% for usuario in usuarios %}
+        <div class="card">
+            <h2>{{ usuario.nombre }}</h2>
+            <p><strong>Email:</strong> {{ usuario.email }}</p>
+            <div class="stats">
+                <span>🎯 {{ usuario.num_eventos }} eventos registrados</span>
+            </div>
+            <p style="margin-top: 15px;">
+                <a href="{% url 'eventos_usuario' usuario.id %}" class="btn">Ver eventos del usuario</a>
+            </p>
+        </div>
+        {% empty %}
+        <div class="card">
+            <p>No hay usuarios registrados en eventos.</p>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

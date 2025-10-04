@@ -1,0 +1,52 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Eventos de {{ usuario.nombre }}{% endblock %}
+
+{% block content %}
+    <h1>Eventos de {{ usuario.nombre }}</h1>
+
+    <div class="section-title">
+        <h2>🎯 Eventos Organizados</h2>
+    </div>
+    <div class="grid">
+        {% for evento in eventos_organizados %}
+        <div class="card">
+            <h3>{{ evento.titulo }}</h3>
+            <p><strong>Fecha:</strong> {{ evento.fecha|date:"d/m/Y" }}</p>
+            <div class="stats">
+                <span>👑 Organizador</span>
+            </div>
+            <p style="margin-top: 15px;">
+                <a href="{% url 'detalle_evento' evento.id %}" class="btn">Ver detalles</a>
+            </p>
+        </div>
+        {% empty %}
+        <div class="card">
+            <p>Este usuario no ha organizado eventos.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section-title">
+        <h2>👥 Eventos en los que Participa</h2>
+    </div>
+    <div class="grid">
+        {% for evento in eventos_participando %}
+        <div class="card">
+            <h3>{{ evento.titulo }}</h3>
+            <p><strong>Fecha:</strong> {{ evento.fecha|date:"d/m/Y" }}</p>
+            <p><strong>Organizador:</strong> {{ evento.organizador.nombre }}</p>
+            <div class="stats">
+                <span>✨ Participante</span>
+            </div>
+            <p style="margin-top: 15px;">
+                <a href="{% url 'detalle_evento' evento.id %}" class="btn">Ver detalles</a>
+            </p>
+        </div>
+        {% empty %}
+        <div class="card">
+            <p>Este usuario no está registrado en ningún evento.</p>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

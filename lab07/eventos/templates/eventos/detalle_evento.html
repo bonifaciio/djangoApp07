@@ -1,0 +1,40 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}{{ evento.titulo }}{% endblock %}
+
+{% block content %}
+<h1>{{ evento.titulo }}</h1>
+<div class="card">
+    <p>{{ evento.descripcion }}</p>
+    <p><strong>Fecha:</strong> {{ evento.fecha }}</p>
+    <p><strong>Organizador:</strong> {{ evento.organizador.nombre }}</p>
+    <p><strong>Número de participantes:</strong> {{ num_participantes }}</p>
+    
+    <div style="margin-top: 20px;">
+        <a href="{% url 'registrar_usuario_evento' evento.id %}" class="btn">Registrarse</a>
+        <a href="{% url 'editar_evento' evento.id %}" class="btn" style="background-color: #ecc94b">Editar Evento</a>
+        <a href="{% url 'eliminar_evento' evento.id %}" class="btn" style="background-color: #f56565">Eliminar Evento</a>
+    </div>
+</div>
+
+<h2 class="section-title">Participantes</h2>
+<div class="grid">
+    {% for participante in participantes %}
+    <div class="card">
+        <h3>{{ participante.nombre }}</h3>
+        {% with registro=participante.registros.get %}
+        <div style="margin-top: 15px;">
+            <a href="{% url 'editar_registro' registro.id %}" class="btn" style="background-color: #ecc94b">Editar Registro</a>
+            <a href="{% url 'eliminar_registro' registro.id %}" class="btn" style="background-color: #f56565">Eliminar Registro</a>
+        </div>
+        {% endwith %}
+    </div>
+    {% empty %}
+    <p>No hay participantes registrados aún.</p>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'lista_eventos' %}" class="btn" style="background-color: #718096">Volver a la lista</a>
+</div>
+{% endblock %}

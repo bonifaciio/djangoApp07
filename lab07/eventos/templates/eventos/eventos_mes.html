@@ -1,0 +1,27 @@
+{% extends 'eventos/base.html' %}
+
+{% block title %}Eventos del Mes{% endblock %}
+
+{% block content %}
+    <h1>Eventos de este Mes</h1>
+    
+    <div class="grid">
+        {% for evento in eventos %}
+        <div class="card">
+            <h2>{{ evento.titulo }}</h2>
+            <p><strong>Fecha:</strong> {{ evento.fecha|date:"d/m/Y" }}</p>
+            <p><strong>Organizador:</strong> {{ evento.organizador.nombre }}</p>
+            <div class="stats">
+                <span>📅 {{ evento.fecha|date:"F" }}</span>
+            </div>
+            <p style="margin-top: 15px;">
+                <a href="{% url 'detalle_evento' evento.id %}" class="btn">Ver detalles</a>
+            </p>
+        </div>
+        {% empty %}
+        <div class="card">
+            <p>No hay eventos programados para este mes.</p>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}
